@@ -15,11 +15,13 @@ RUN mkdir -p ./public ./data \
     && npm run build \
     && cd .. \
     && mv ./client/build/* ./public \
+    && cp ./client/src/components/Apps/app-categories.json /tmp/app-categories.json \
     && rm -rf ./client
 
 FROM node:20-alpine
 
 COPY --from=builder /app /app
+COPY --from=builder /tmp/app-categories.json /app/client/src/components/Apps/app-categories.json
 
 WORKDIR /app
 

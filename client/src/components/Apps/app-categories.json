@@ -1,0 +1,6 @@
+[
+  { "id": "home-media", "name": "Home & Media" },
+  { "id": "downloads-automation", "name": "Downloads & Automation" },
+  { "id": "network", "name": "Network" },
+  { "id": "infrastructure", "name": "Infrastructure" }
+]

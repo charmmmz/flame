@@ -3,6 +3,17 @@
   grid-template-columns: repeat(1, 1fr);
 }
 
+.Group h3 {
+  margin: 0 0 12px;
+  color: var(--color-primary);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.Group + .Group {
+  margin-top: 8px;
+}
+
 @media (min-width: 430px) {
   .AppGrid {
     grid-template-columns: repeat(2, 1fr);

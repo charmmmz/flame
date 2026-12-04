@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { NewApp } from '../../../interfaces';
 
 import classes from './AppForm.module.css';
+import appCategories from '../app-categories.json';
 
 import { ModalForm, InputGroup, Button } from '../../UI';
 import { inputHandler, newAppTemplate } from '../../../utility';
@@ -78,6 +79,7 @@ export const AppForm = ({ modalHandler }: Props): JSX.Element => {
       data.append('description', formData.description);
       data.append('url', formData.url);
       data.append('isPublic', `${formData.isPublic ? 1 : 0}`);
+      data.append('category', formData.category ?? '');
 
       return data;
     };
@@ -147,6 +149,21 @@ export const AppForm = ({ modalHandler }: Props): JSX.Element => {
         <span>
           Optional - If description is not set, app URL will be displayed
         </span>
+      </InputGroup>
+
+      <InputGroup>
+        <label htmlFor="category">Category</label>
+        <select
+          id="category"
+          name="category"
+          value={formData.category ?? ''}
+          onChange={(e) => inputChangeHandler(e)}
+        >
+          <option value="">Uncategorized</option>
+          {appCategories.map(({ id, name }) => (
+            <option key={id} value={id}>{name}</option>
+          ))}
+        </select>
       </InputGroup>
 
       {/* ICON */}

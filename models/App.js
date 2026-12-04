@@ -1,5 +1,6 @@
 const { DataTypes } = require('sequelize');
 const { sequelize } = require('../db');
+const categories = require('../client/src/components/Apps/app-categories.json');
 
 const App = sequelize.define(
   'App',
@@ -35,6 +36,14 @@ const App = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
       defaultValue: '',
+    },
+    category: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      defaultValue: '',
+      validate: {
+        isIn: [['', ...categories.map(({ id }) => id)]],
+      },
     },
   },
   {

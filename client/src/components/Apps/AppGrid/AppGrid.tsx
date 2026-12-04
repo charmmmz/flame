@@ -1,6 +1,7 @@
 import classes from './AppGrid.module.css';
 import { Link } from 'react-router-dom';
 import { App } from '../../../interfaces/App';
+import appCategories from '../app-categories.json';
 
 import { AppCard } from '../AppCard/AppCard';
 import { Message } from '../../UI';
@@ -12,37 +13,53 @@ interface Props {
 }
 
 export const AppGrid = (props: Props): JSX.Element => {
-  let apps: JSX.Element;
 
-  if (props.searching || props.apps.length) {
-    if (!props.apps.length) {
-      apps = <Message>No apps match your search criteria</Message>;
-    } else {
-      apps = (
-        <div className={classes.AppGrid}>
-          {props.apps.map((app: App): JSX.Element => {
-            return <AppCard key={app.id} app={app} />;
-          })}
-        </div>
-      );
+  if (!props.apps.length) {
+    if (props.searching) {
+      return <Message>No apps match your search criteria</Message>;
     }
-  } else {
     if (props.totalApps) {
-      apps = (
+      return (
         <Message>
           There are no pinned applications. You can pin them from the{' '}
           <Link to="/applications">/applications</Link> menu
         </Message>
       );
-    } else {
-      apps = (
-        <Message>
-          You don't have any applications. You can add a new one from{' '}
-          <Link to="/applications">/applications</Link> menu
-        </Message>
-      );
     }
+    return (
+      <Message>
+        You don't have any applications. You can add a new one from{' '}
+        <Link to="/applications">/applications</Link> menu
+      </Message>
+    );
   }
 
-  return apps;
+  const uncategorized: App[] = [];
+  const buckets = new Map<string, App[]>(appCategories.map(({ id }) => [id, []]));
+  buckets.set('', uncategorized);
+  for (const app of props.apps) {
+    const bucket = buckets.get(app.category ?? '') ?? uncategorized;
+    bucket.push(app);
+  }
+  const categories = [...appCategories, { id: '', name: 'Uncategorized' }];
+  const groups = categories
+    .map((category) => ({
+      ...category,
+      apps: buckets.get(category.id) ?? [],
+    }))
+    .filter((group) => group.apps.length > 0);
+  const showHeadings = groups.some(({ id }) => id !== '');
+
+  return (
+    <>
+      {groups.map(({ id, name, apps }) => (
+        <section key={id} className={classes.Group}>
+          {showHeadings && <h3>{name}</h3>}
+          <div className={classes.AppGrid}>
+            {apps.map((app) => <AppCard key={app.id} app={app} />)}
+          </div>
+        </section>
+      ))}
+    </>
+  );
 };

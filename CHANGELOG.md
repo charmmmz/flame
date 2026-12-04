@@ -1,3 +1,10 @@
+## [Unreleased]
+
+### Added
+
+- Organize applications into categories on Home and Applications. Assign a
+  category in the application editor.
+
 ### v2.4.0 (2026-04-24)
 - Fixed high severity authentication security issues ([#465](https://github.com/pawelmalak/flame/issues/465))
 

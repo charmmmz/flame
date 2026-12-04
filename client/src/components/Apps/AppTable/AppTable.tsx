@@ -19,6 +19,7 @@ import { App } from '../../../interfaces';
 // Other
 import { Message, Table } from '../../UI';
 import { TableActions } from '../../Actions/TableActions';
+import appCategories from '../app-categories.json';
 
 interface Props {
   openFormForUpdating: (app: App) => void;
@@ -103,7 +104,7 @@ export const AppTable = (props: Props): JSX.Element => {
         <Droppable droppableId="apps">
           {(provided) => (
             <Table
-              headers={['Name', 'URL', 'Icon', 'Visibility', 'Actions']}
+              headers={['Name', 'URL', 'Category', 'Icon', 'Visibility', 'Actions']}
               innerRef={provided.innerRef}
             >
               {localApps.map((app: App, index): JSX.Element => {
@@ -131,6 +132,7 @@ export const AppTable = (props: Props): JSX.Element => {
                         >
                           <td style={{ width: '200px' }}>{app.name}</td>
                           <td style={{ width: '200px' }}>{app.url}</td>
+                          <td>{appCategories.find(({ id }) => id === app.category)?.name ?? 'Uncategorized'}</td>
                           <td style={{ width: '200px' }}>{app.icon}</td>
                           <td style={{ width: '200px' }}>
                             {app.isPublic ? 'Visible' : 'Hidden'}
