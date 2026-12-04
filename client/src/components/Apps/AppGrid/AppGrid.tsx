@@ -5,6 +5,7 @@ import appCategories from '../app-categories.json';
 
 import { AppCard } from '../AppCard/AppCard';
 import { Message } from '../../UI';
+import { useKumaStatuses } from '../useKumaStatuses';
 
 interface Props {
   apps: App[];
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export const AppGrid = (props: Props): JSX.Element => {
+  const statuses = useKumaStatuses();
 
   if (!props.apps.length) {
     if (props.searching) {
@@ -56,7 +58,7 @@ export const AppGrid = (props: Props): JSX.Element => {
         <section key={id} className={classes.Group}>
           {showHeadings && <h3>{name}</h3>}
           <div className={classes.AppGrid}>
-            {apps.map((app) => <AppCard key={app.id} app={app} />)}
+            {apps.map((app) => <AppCard key={app.id} app={app} status={statuses[app.id]} />)}
           </div>
         </section>
       ))}

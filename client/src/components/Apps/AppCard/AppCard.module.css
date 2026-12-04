@@ -6,12 +6,16 @@
 }
 
 .AppCardIcon {
+  position: relative;
+  flex-shrink: 0;
   width: 35px;
   height: 35px;
   margin-right: 0.5em;
 }
 
 .AppCardDetails {
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-transform: uppercase;
 }
 
@@ -27,6 +31,32 @@
   font-weight: 400;
   font-size: 0.8em;
   opacity: 1;
+}
+
+.KumaStatus {
+  --status-color: #9398a0;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-color);
+  box-shadow: 0 0 0 1.5px var(--color-background);
+}
+
+.KumaStatus[data-kuma-status='up'] {
+  --status-color: #54be82;
+}
+
+.KumaStatus[data-kuma-status='down'] {
+  --status-color: #ea7168;
+}
+
+.KumaStatus[data-kuma-status='pending'],
+.KumaStatus[data-kuma-status='maintenance'] {
+  --status-color: #e8b24e;
 }
 
 @media (min-width: 500px) {

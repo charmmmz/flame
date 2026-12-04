@@ -11,6 +11,7 @@ import { DockerSettingsForm } from '../../../interfaces';
 
 // UI
 import { InputGroup, Button, SettingsHeadline } from '../../UI';
+import { KumaSettings } from '../KumaSettings/KumaSettings';
 
 // Utils
 import { inputHandler, dockerSettingsTemplate } from '../../../utility';
@@ -55,68 +56,71 @@ export const DockerSettings = (): JSX.Element => {
   };
 
   return (
-    <form onSubmit={(e) => formSubmitHandler(e)}>
-      <SettingsHeadline text="Docker" />
-      {/* CUSTOM DOCKER SOCKET HOST */}
-      <InputGroup>
-        <label htmlFor="dockerHost">Docker host</label>
-        <input
-          type="text"
-          id="dockerHost"
-          name="dockerHost"
-          placeholder="dockerHost:port"
-          value={formData.dockerHost}
-          onChange={(e) => inputChangeHandler(e)}
-        />
-      </InputGroup>
+    <>
+      <form onSubmit={(e) => formSubmitHandler(e)}>
+        <SettingsHeadline text="Docker" />
+        {/* CUSTOM DOCKER SOCKET HOST */}
+        <InputGroup>
+          <label htmlFor="dockerHost">Docker host</label>
+          <input
+            type="text"
+            id="dockerHost"
+            name="dockerHost"
+            placeholder="dockerHost:port"
+            value={formData.dockerHost}
+            onChange={(e) => inputChangeHandler(e)}
+          />
+        </InputGroup>
 
-      {/* USE DOCKER API */}
-      <InputGroup>
-        <label htmlFor="dockerApps">Use Docker API</label>
-        <select
-          id="dockerApps"
-          name="dockerApps"
-          value={formData.dockerApps ? 1 : 0}
-          onChange={(e) => inputChangeHandler(e, { isBool: true })}
-        >
-          <option value={1}>True</option>
-          <option value={0}>False</option>
-        </select>
-      </InputGroup>
+        {/* USE DOCKER API */}
+        <InputGroup>
+          <label htmlFor="dockerApps">Use Docker API</label>
+          <select
+            id="dockerApps"
+            name="dockerApps"
+            value={formData.dockerApps ? 1 : 0}
+            onChange={(e) => inputChangeHandler(e, { isBool: true })}
+          >
+            <option value={1}>True</option>
+            <option value={0}>False</option>
+          </select>
+        </InputGroup>
 
-      {/* UNPIN DOCKER APPS */}
-      <InputGroup>
-        <label htmlFor="unpinStoppedApps">
-          Unpin stopped containers / other apps
-        </label>
-        <select
-          id="unpinStoppedApps"
-          name="unpinStoppedApps"
-          value={formData.unpinStoppedApps ? 1 : 0}
-          onChange={(e) => inputChangeHandler(e, { isBool: true })}
-        >
-          <option value={1}>True</option>
-          <option value={0}>False</option>
-        </select>
-      </InputGroup>
+        {/* UNPIN DOCKER APPS */}
+        <InputGroup>
+          <label htmlFor="unpinStoppedApps">
+            Unpin stopped containers / other apps
+          </label>
+          <select
+            id="unpinStoppedApps"
+            name="unpinStoppedApps"
+            value={formData.unpinStoppedApps ? 1 : 0}
+            onChange={(e) => inputChangeHandler(e, { isBool: true })}
+          >
+            <option value={1}>True</option>
+            <option value={0}>False</option>
+          </select>
+        </InputGroup>
 
-      {/* KUBERNETES SETTINGS */}
-      <SettingsHeadline text="Kubernetes" />
-      {/* USE KUBERNETES */}
-      <InputGroup>
-        <label htmlFor="kubernetesApps">Use Kubernetes Ingress API</label>
-        <select
-          id="kubernetesApps"
-          name="kubernetesApps"
-          value={formData.kubernetesApps ? 1 : 0}
-          onChange={(e) => inputChangeHandler(e, { isBool: true })}
-        >
-          <option value={1}>True</option>
-          <option value={0}>False</option>
-        </select>
-      </InputGroup>
+        {/* KUBERNETES SETTINGS */}
+        <SettingsHeadline text="Kubernetes" />
+        {/* USE KUBERNETES */}
+        <InputGroup>
+          <label htmlFor="kubernetesApps">Use Kubernetes Ingress API</label>
+          <select
+            id="kubernetesApps"
+            name="kubernetesApps"
+            value={formData.kubernetesApps ? 1 : 0}
+            onChange={(e) => inputChangeHandler(e, { isBool: true })}
+          >
+            <option value={1}>True</option>
+            <option value={0}>False</option>
+          </select>
+        </InputGroup>
 
-      <Button>Save changes</Button>
-    </form>
+        <Button>Save changes</Button>
+      </form>
+      <KumaSettings />
+    </>
   );
 };

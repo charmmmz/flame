@@ -5,12 +5,22 @@ import { iconParser, isImage, isSvg, isUrl, urlParser } from '../../../utility';
 import { App } from '../../../interfaces';
 import { useSelector } from 'react-redux';
 import { State } from '../../../store/reducers';
+import type { KumaStatus } from '../useKumaStatuses';
 
 interface Props {
   app: App;
+  status?: KumaStatus;
 }
 
-export const AppCard = ({ app }: Props): JSX.Element => {
+const statusLabels: Record<KumaStatus, string> = {
+  up: 'Online',
+  down: 'Offline',
+  pending: 'Checking',
+  maintenance: 'Maintenance',
+  unknown: 'Status unknown',
+};
+
+export const AppCard = ({ app, status }: Props): JSX.Element => {
   const { config } = useSelector((state: State) => state.config);
 
   const [displayUrl, redirectUrl] = urlParser(app.url);
@@ -51,7 +61,18 @@ export const AppCard = ({ app }: Props): JSX.Element => {
       rel="noreferrer"
       className={classes.AppCard}
     >
-      <div className={classes.AppCardIcon}>{iconEl}</div>
+      <div className={classes.AppCardIcon}>
+        {iconEl}
+        {status && (
+          <span
+            className={classes.KumaStatus}
+            data-kuma-status={status}
+            role="img"
+            aria-label={statusLabels[status]}
+            title={statusLabels[status]}
+          />
+        )}
+      </div>
       <div className={classes.AppCardDetails}>
         <h5>{app.name}</h5>
         <span>{!app.description.length ? displayUrl : app.description}</span>

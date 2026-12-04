@@ -21,7 +21,7 @@
       "authRequired": true
     },
     {
-      "name": "Docker",
+      "name": "Integrations",
       "dest": "/settings/docker",
       "authRequired": true
     },

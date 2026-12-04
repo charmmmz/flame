@@ -1,0 +1,95 @@
+.Section {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+  color: var(--color-primary);
+}
+
+.Fields {
+  min-width: 0;
+  border: 0;
+}
+
+.Toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.Toggle input {
+  accent-color: var(--color-primary);
+}
+
+.Bindings {
+  margin: 16px 0;
+}
+
+.Bindings summary {
+  cursor: pointer;
+  width: fit-content;
+  margin-bottom: 14px;
+}
+
+.Row > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.Row label {
+  overflow-wrap: anywhere;
+}
+
+.Row select {
+  min-width: 0;
+}
+
+.Actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.Actions button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.Actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.Primary {
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+.Secondary {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.Status,
+.Error {
+  margin-top: 12px;
+}
+
+.Error {
+  color: #ef9289;
+}
+
+@media (max-width: 480px) {
+  .Row > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 8px;
+  }
+}

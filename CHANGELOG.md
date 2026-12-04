@@ -4,6 +4,8 @@
 
 - Organize applications into categories on Home and Applications. Assign a
   category in the application editor.
+- Use **Settings → Integrations** to configure Uptime Kuma and bind applications
+  to existing monitors. Flame displays status beside each bound app icon.
 
 ### v2.4.0 (2026-04-24)
 - Fixed high severity authentication security issues ([#465](https://github.com/pawelmalak/flame/issues/465))
