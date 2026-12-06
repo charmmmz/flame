@@ -8,6 +8,8 @@
   to existing monitors. Flame displays status beside each bound app icon.
 - Set optional application icons for light and dark theme backgrounds. Cards on
   Home and Applications use the matching icon or fall back to the default.
+- Switch between light and dark themes from Home. Flame remembers the last
+  theme used for each background in the current browser.
 
 ### v2.4.0 (2026-04-24)
 - Fixed high severity authentication security issues ([#465](https://github.com/pawelmalak/flame/issues/465))

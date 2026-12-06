@@ -1,3 +1,37 @@
+.HomeToolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.ThemeButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.ThemeButton svg {
+  width: 22px;
+}
+
+.ThemeButton:hover {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  border-color: var(--color-primary);
+}
+
+.ThemeButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 .SettingsButton {
   width: 35px;
   height: 35px;
@@ -20,6 +54,16 @@
 }
 
 @media (min-width: 769px) {
+  .HomeToolbar {
+    display: block;
+  }
+
+  .ThemeButton {
+    position: absolute;
+    inset-block-start: var(--spacing-ui);
+    inset-inline-end: var(--spacing-ui);
+  }
+
   .SettingsButton {
     visibility: visible;
   }

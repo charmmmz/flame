@@ -9,14 +9,25 @@ import {
 } from '../actions/theme';
 import { ActionType } from '../action-types';
 import { Theme, ApiResponse, ThemeColors } from '../../interfaces';
-import { applyAuth, parseThemeToPAB } from '../../utility';
+import { applyAuth, isDarkBackground, parsePABToTheme, parseThemeToPAB } from '../../utility';
 import axios, { AxiosError } from 'axios';
+import type { State } from '../reducers';
+
+const getAppearance = (colors: ThemeColors) =>
+  isDarkBackground(colors.background) ? 'dark' : 'light';
+
+const fallbackThemes = {
+  dark: '#effbff;#6ee2ff;#242b33',
+  light: '#000000;#5c5c5c;#f2f7ff',
+};
 
 export const setTheme =
-  (colors: ThemeColors, remeberTheme: boolean = true) =>
+  (colors: ThemeColors, rememberTheme: boolean = true) =>
   (dispatch: Dispatch<SetThemeAction>) => {
-    if (remeberTheme) {
-      localStorage.setItem('theme', parseThemeToPAB(colors));
+    if (rememberTheme) {
+      const palette = parseThemeToPAB(colors);
+      localStorage.setItem('theme', palette);
+      localStorage.setItem(`theme-${getAppearance(colors)}`, palette);
     }
 
     for (const [key, value] of Object.entries(colors)) {
@@ -27,6 +38,16 @@ export const setTheme =
       type: ActionType.setTheme,
       payload: colors,
     });
+  };
+
+export const toggleTheme =
+  () => (dispatch: Dispatch<SetThemeAction>, getState: () => State) => {
+    const { colors } = getState().theme.activeTheme;
+    const current = getAppearance(colors);
+    const next = current === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(`theme-${current}`, parseThemeToPAB(colors));
+    const palette = localStorage.getItem(`theme-${next}`) ?? fallbackThemes[next];
+    setTheme(parsePABToTheme(palette))(dispatch);
   };
 
 export const fetchThemes =

@@ -23,7 +23,7 @@ import { SearchBar } from '../SearchBar/SearchBar';
 import { Header } from './Header/Header';
 
 // Utils
-import { escapeRegex } from '../../utility';
+import { escapeRegex, isDarkBackground } from '../../utility';
 
 export const Home = (): JSX.Element => {
   const {
@@ -31,13 +31,16 @@ export const Home = (): JSX.Element => {
     bookmarks: { categories, loading: bookmarksLoading },
     config: { config },
     auth: { isAuthenticated },
+    theme: { activeTheme },
   } = useSelector((state: State) => state);
 
   const dispatch = useDispatch();
-  const { getApps, getCategories } = bindActionCreators(
+  const { getApps, getCategories, toggleTheme } = bindActionCreators(
     actionCreators,
     dispatch
   );
+  const darkBackground = isDarkBackground(activeTheme.colors.background);
+  const themeButtonLabel = darkBackground ? 'Switch to light theme' : 'Switch to dark theme';
 
   // Local search query
   const [localSearch, setLocalSearch] = useState<null | string>(null);
@@ -91,15 +94,29 @@ export const Home = (): JSX.Element => {
 
   return (
     <Container>
-      {!config.hideSearch ? (
-        <SearchBar
-          setLocalSearch={setLocalSearch}
-          appSearchResult={appSearchResult}
-          bookmarkSearchResult={bookmarkSearchResult}
-        />
-      ) : (
-        <div></div>
-      )}
+      <div className={classes.HomeToolbar}>
+        <div>
+          {!config.hideSearch && (
+            <SearchBar
+              setLocalSearch={setLocalSearch}
+              appSearchResult={appSearchResult}
+              bookmarkSearchResult={bookmarkSearchResult}
+            />
+          )}
+        </div>
+        <button
+          type="button"
+          className={classes.ThemeButton}
+          aria-label={themeButtonLabel}
+          title={themeButtonLabel}
+          onClick={toggleTheme}
+        >
+          <Icon
+            icon={darkBackground ? 'mdiWhiteBalanceSunny' : 'mdiWeatherNight'}
+            color="currentColor"
+          />
+        </button>
+      </div>
 
       <Header />
 
