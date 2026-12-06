@@ -29,30 +29,32 @@ export const BookmarkCard = (props: Props): JSX.Element => {
 
   const dispatch = useDispatch();
   const { setEditCategory } = bindActionCreators(actionCreators, dispatch);
+  const canEdit = !fromHomepage && isAuthenticated;
 
   return (
-    <div className={classes.BookmarkCard}>
-      <h3
-        className={
-          fromHomepage || !isAuthenticated ? '' : classes.BookmarkHeader
-        }
-        onClick={() => {
-          if (!fromHomepage && isAuthenticated) {
-            setEditCategory(category);
-          }
-        }}
-      >
-        {category.name}
+    <section className={classes.BookmarkCard}>
+      <h3>
+        {canEdit ? (
+          <button
+            type="button"
+            className={classes.BookmarkHeader}
+            onClick={() => setEditCategory(category)}
+          >
+            {category.name}
+          </button>
+        ) : (
+          category.name
+        )}
       </h3>
 
-      <div className={classes.Bookmarks}>
+      <ul className={classes.Bookmarks}>
         {category.bookmarks.map((bookmark: Bookmark) => {
           const redirectUrl = urlParser(bookmark.url)[1];
 
           let iconEl: JSX.Element = <Fragment></Fragment>;
 
           if (bookmark.icon) {
-            const { icon, name } = bookmark;
+            const { icon } = bookmark;
 
             if (isImage(icon)) {
               const source = isUrl(icon) ? icon : `/uploads/${icon}`;
@@ -61,7 +63,7 @@ export const BookmarkCard = (props: Props): JSX.Element => {
                 <div className={classes.BookmarkIcon}>
                   <img
                     src={source}
-                    alt={`${name} icon`}
+                    alt=""
                     className={classes.CustomIcon}
                   />
                 </div>
@@ -88,18 +90,19 @@ export const BookmarkCard = (props: Props): JSX.Element => {
           }
 
           return (
-            <a
-              href={redirectUrl}
-              target={config.bookmarksSameTab ? '' : '_blank'}
-              rel="noreferrer"
-              key={`bookmark-${bookmark.id}`}
-            >
-              {bookmark.icon && iconEl}
-              {bookmark.name}
-            </a>
+            <li key={bookmark.id}>
+              <a
+                href={redirectUrl}
+                target={config.bookmarksSameTab ? '' : '_blank'}
+                rel="noreferrer"
+              >
+                {bookmark.icon && iconEl}
+                <span>{bookmark.name}</span>
+              </a>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 };

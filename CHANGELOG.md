@@ -11,6 +11,11 @@
 - Switch between light and dark themes from Home. Flame remembers the last
   theme used for each background in the current browser.
 
+### Changed
+
+- Show bookmark categories as rows on Home and Bookmarks. Links wrap within
+  each category, with the category heading above the links on narrow screens.
+
 ### v2.4.0 (2026-04-24)
 - Fixed high severity authentication security issues ([#465](https://github.com/pawelmalak/flame/issues/465))
 
