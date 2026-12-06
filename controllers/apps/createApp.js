@@ -1,6 +1,7 @@
 const asyncWrapper = require('../../middleware/asyncWrapper');
 const App = require('../../models/App');
 const loadConfig = require('../../utils/loadConfig');
+const appFields = require('./appFields');
 
 // @desc      Create new app
 // @route     POST /api/apps
@@ -8,18 +9,8 @@ const loadConfig = require('../../utils/loadConfig');
 const createApp = asyncWrapper(async (req, res, next) => {
   const { pinAppsByDefault } = await loadConfig();
 
-  let body = { ...req.body };
-
-  if (body.icon) {
-    body.icon = body.icon.trim();
-  }
-
-  if (req.file) {
-    body.icon = req.file.filename;
-  }
-
   const app = await App.create({
-    ...body,
+    ...appFields(req),
     isPinned: pinAppsByDefault,
   });
 

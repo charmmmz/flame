@@ -15,6 +15,14 @@ interface Props {
   modalHandler: () => void;
 }
 
+const themeIcons = [
+  { field: 'iconLight', label: 'Light background icon' },
+  { field: 'iconDark', label: 'Dark background icon' },
+] as const;
+const iconFields = ['icon', 'iconLight', 'iconDark'] as const;
+const acceptedIcons = '.jpg,.jpeg,.png,.svg,.ico';
+type IconField = typeof iconFields[number];
+
 export const AppForm = ({ modalHandler }: Props): JSX.Element => {
   const { appInUpdate } = useSelector((state: State) => state.apps);
 
@@ -23,10 +31,11 @@ export const AppForm = ({ modalHandler }: Props): JSX.Element => {
     bindActionCreators(actionCreators, dispatch);
 
   const [useCustomIcon, toggleUseCustomIcon] = useState<boolean>(false);
-  const [customIcon, setCustomIcon] = useState<File | null>(null);
+  const [iconFiles, setIconFiles] = useState<Partial<Record<IconField, File>>>({});
   const [formData, setFormData] = useState<NewApp>(newAppTemplate);
 
   useEffect(() => {
+    setIconFiles({});
     if (appInUpdate) {
       setFormData({
         ...appInUpdate,
@@ -48,10 +57,8 @@ export const AppForm = ({ modalHandler }: Props): JSX.Element => {
     });
   };
 
-  const fileChangeHandler = (e: ChangeEvent<HTMLInputElement>): void => {
-    if (e.target.files) {
-      setCustomIcon(e.target.files[0]);
-    }
+  const fileChangeHandler = (field: IconField, file?: File): void => {
+    setIconFiles((current) => ({ ...current, [field]: file }));
   };
 
   const formSubmitHandler = (e: SyntheticEvent<HTMLFormElement>): void => {
@@ -68,40 +75,30 @@ export const AppForm = ({ modalHandler }: Props): JSX.Element => {
       }
     }
 
-    const createFormData = (): FormData => {
+    let payload: NewApp | FormData = formData;
+    if (iconFields.some((field) => iconFiles[field])) {
       const data = new FormData();
-
-      if (customIcon) {
-        data.append('icon', customIcon);
-      }
-
       data.append('name', formData.name);
       data.append('description', formData.description);
       data.append('url', formData.url);
       data.append('isPublic', `${formData.isPublic ? 1 : 0}`);
       data.append('category', formData.category ?? '');
-
-      return data;
-    };
-
-    if (!appInUpdate) {
-      if (customIcon) {
-        const data = createFormData();
-        addApp(data);
-      } else {
-        addApp(formData);
+      for (const field of iconFields) {
+        data.append(field, iconFiles[field] ?? formData[field]);
       }
+      payload = data;
+    }
+
+    if (appInUpdate) {
+      updateApp(appInUpdate.id, payload);
+      modalHandler();
     } else {
-      if (customIcon) {
-        const data = createFormData();
-        updateApp(appInUpdate.id, data);
-      } else {
-        updateApp(appInUpdate.id, formData);
-        modalHandler();
-      }
+      addApp(payload);
     }
 
     setFormData(newAppTemplate);
+    setIconFiles({});
+    e.currentTarget.reset();
     setEditApp(null);
   };
 
@@ -203,12 +200,12 @@ export const AppForm = ({ modalHandler }: Props): JSX.Element => {
             name="icon"
             id="icon"
             required
-            onChange={(e) => fileChangeHandler(e)}
-            accept=".jpg,.jpeg,.png,.svg,.ico"
+            onChange={(e) => fileChangeHandler('icon', e.target.files?.[0])}
+            accept={acceptedIcons}
           />
           <span
             onClick={() => {
-              setCustomIcon(null);
+              fileChangeHandler('icon');
               toggleUseCustomIcon(!useCustomIcon);
             }}
             className={classes.Switch}
@@ -217,6 +214,30 @@ export const AppForm = ({ modalHandler }: Props): JSX.Element => {
           </span>
         </InputGroup>
       )}
+
+      <details className={classes.ThemeIcons}>
+        <summary>Theme-specific icons</summary>
+        <p>Leave an icon blank to use the default on that background.</p>
+        {themeIcons.map(({ field, label }) => (
+          <InputGroup key={field}>
+            <label htmlFor={field}>{label}</label>
+            <input
+              type="text"
+              id={field}
+              name={field}
+              placeholder="Icon name or image URL"
+              value={formData[field]}
+              onChange={(e) => inputChangeHandler(e)}
+            />
+            <input
+              type="file"
+              aria-label={`Upload ${label.toLowerCase()}`}
+              accept={acceptedIcons}
+              onChange={(e) => fileChangeHandler(field, e.target.files?.[0])}
+            />
+          </InputGroup>
+        ))}
+      </details>
 
       {/* VISIBILITY */}
       <InputGroup>

@@ -6,6 +6,8 @@
   category in the application editor.
 - Use **Settings → Integrations** to configure Uptime Kuma and bind applications
   to existing monitors. Flame displays status beside each bound app icon.
+- Set optional application icons for light and dark theme backgrounds. Cards on
+  Home and Applications use the matching icon or fall back to the default.
 
 ### v2.4.0 (2026-04-24)
 - Fixed high severity authentication security issues ([#465](https://github.com/pawelmalak/flame/issues/465))

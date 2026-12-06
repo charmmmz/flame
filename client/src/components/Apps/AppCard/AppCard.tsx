@@ -1,6 +1,6 @@
 import classes from './AppCard.module.css';
 import { Icon } from '../../UI';
-import { iconParser, isImage, isSvg, isUrl, urlParser } from '../../../utility';
+import { iconParser, isDarkBackground, isImage, isSvg, isUrl, urlParser } from '../../../utility';
 
 import { App } from '../../../interfaces';
 import { useSelector } from 'react-redux';
@@ -22,11 +22,14 @@ const statusLabels: Record<KumaStatus, string> = {
 
 export const AppCard = ({ app, status }: Props): JSX.Element => {
   const { config } = useSelector((state: State) => state.config);
+  const darkBackground = useSelector((state: State) =>
+    isDarkBackground(state.theme.activeTheme.colors.background)
+  );
 
   const [displayUrl, redirectUrl] = urlParser(app.url);
 
   let iconEl: JSX.Element;
-  const { icon } = app;
+  const icon = (darkBackground ? app.iconDark : app.iconLight) || app.icon;
 
   if (isImage(icon)) {
     const source = isUrl(icon) ? icon : `/uploads/${icon}`;
@@ -44,6 +47,7 @@ export const AppCard = ({ app, status }: Props): JSX.Element => {
     iconEl = (
       <div className={classes.CustomIcon}>
         <svg
+          key={source}
           data-src={source}
           fill="var(--color-primary)"
           className={classes.CustomIcon}

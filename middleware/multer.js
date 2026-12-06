@@ -27,3 +27,8 @@ const fileFilter = (req, file, cb) => {
 const upload = multer({ storage, fileFilter });
 
 module.exports = upload.single('icon');
+module.exports.appIcons = upload.fields([
+  { name: 'icon', maxCount: 1 },
+  { name: 'iconLight', maxCount: 1 },
+  { name: 'iconDark', maxCount: 1 },
+]);

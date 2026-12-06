@@ -5,3 +5,16 @@
 .Switch:hover {
   cursor: pointer;
 }
+
+.ThemeIcons {
+  margin-bottom: 15px;
+}
+
+.ThemeIcons summary {
+  cursor: pointer;
+}
+
+.ThemeIcons p {
+  margin: 8px 0 12px;
+  font-size: 0.8em;
+}

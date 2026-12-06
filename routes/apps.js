@@ -17,7 +17,7 @@ const {
 
 router
   .route('/')
-  .post(auth, requireAuth, upload, createApp)
+  .post(auth, requireAuth, upload.appIcons, createApp)
   .get(auth, getAllApps);
 
 router.get('/kuma-status', auth, getKumaStatuses);
@@ -30,7 +30,7 @@ router.post('/kuma-settings/test', auth, requireAuth, kumaSettings.test);
 router
   .route('/:id')
   .get(auth, getSingleApp)
-  .put(auth, requireAuth, upload, updateApp)
+  .put(auth, requireAuth, upload.appIcons, updateApp)
   .delete(auth, requireAuth, deleteApp);
 
 router.route('/0/reorder').put(auth, requireAuth, reorderApps);

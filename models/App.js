@@ -18,6 +18,16 @@ const App = sequelize.define(
       allowNull: false,
       defaultValue: 'cancel',
     },
+    iconLight: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      defaultValue: '',
+    },
+    iconDark: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      defaultValue: '',
+    },
     isPinned: {
       type: DataTypes.BOOLEAN,
       defaultValue: false,

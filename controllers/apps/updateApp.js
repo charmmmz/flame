@@ -1,5 +1,7 @@
 const asyncWrapper = require('../../middleware/asyncWrapper');
 const App = require('../../models/App');
+const ErrorResponse = require('../../utils/ErrorResponse');
+const appFields = require('./appFields');
 
 // @desc      Update app
 // @route     PUT /api/apps/:id
@@ -18,17 +20,7 @@ const updateApp = asyncWrapper(async (req, res, next) => {
     );
   }
 
-  let body = { ...req.body };
-
-  if (body.icon) {
-    body.icon = body.icon.trim();
-  }
-
-  if (req.file) {
-    body.icon = req.file.filename;
-  }
-
-  app = await app.update(body);
+  app = await app.update(appFields(req));
 
   res.status(200).json({
     success: true,
